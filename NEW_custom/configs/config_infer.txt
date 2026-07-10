@@ -1,0 +1,17 @@
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906911373
+model-engine-file=../models/yolo26m_b1_fp16.engine
+labelfile-path=labels.txt
+batch-size=1
+network-mode=2
+num-detected-classes=80
+interval=0
+gie-unique-id=1
+process-mode=1
+network-type=0
+cluster-mode=2
+maintain-aspect-ratio=1
+symmetric-padding=1
+custom-lib-path=../libcustom_yolo26.so
+parse-bbox-func-name=NvDsInferParseYolo26

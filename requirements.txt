@@ -1,0 +1,4 @@
+paho-mqtt>=2.0.0
+# pyds is required, but it is typically installed via NVIDIA's deepstream-python-apps package, not directly from PyPI.
+# PyGObject is required for GI
+PyGObject

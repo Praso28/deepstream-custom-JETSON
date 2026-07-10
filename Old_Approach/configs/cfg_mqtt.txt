@@ -1,0 +1,7 @@
+[message-broker]
+broker-endpoints=<YOUR_SERVER_IP>:1883
+topic=telemetry/ai_feed
+client-id=jetson_orin
+keepalive=120
+user=
+password=

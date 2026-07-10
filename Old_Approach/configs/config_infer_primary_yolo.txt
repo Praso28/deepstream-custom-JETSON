@@ -1,0 +1,32 @@
+[property]
+gpu-id=0
+net-scale-factor=0.0039215697906911373
+model-color-format=0
+
+# THE VERIFIED KEYS
+onnx-file=/home/jetson/Desktop/tensorRT/models/yolo26n.onnx
+model-engine-file=/home/jetson/Desktop/tensorRT/models/yolo26n.onnx_b1_gpu0_fp16.engine
+# INT8 Specifics (REPLACED WITH FP16)
+network-mode=2
+# This tells DeepStream to use the calibration images we extracted
+#int8-calib-file=yolov8_calib.table
+
+num-detected-classes=80
+force-implicit-batch-dim=1
+batch-size=1
+interval=1
+gie-unique-id=1
+process-mode=1
+network-type=0
+cluster-mode=4
+maintain-aspect-ratio=1
+symmetric-padding=1
+parse-bbox-func-name=NvDsInferParseYolo26
+custom-lib-path=/home/jetson/Desktop/tensorRT/plugins/libnvdsinfer_custom_impl_yolo26.so
+#engine-create-func-name=NvDsInferYoloCudaEngineGet
+
+workspace-size=2000
+
+[class-attrs-all]
+pre-cluster-threshold=0.35
+topk=300

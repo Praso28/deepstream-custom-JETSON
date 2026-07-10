@@ -1,0 +1,40 @@
+# Compiled Python files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# TensorRT Engines and Calibration
+*.engine
+*.cache
+calibration.yaml
+
+# Models (usually large)
+*.pt
+*.onnx
+
+# Media and personal calibration data
+*.mp4
+*.mkv
+*.avi
+*.jpg
+calib_images/
+# Shared objects
+*.so
+
+# Log files
+*.log
+ds_perf_log.txt
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE files
+.vscode/
+.idea/
+.qodo/

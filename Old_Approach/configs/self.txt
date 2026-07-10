@@ -1,0 +1,29 @@
+1. initialing the gstreamer for live feed (as usb cam is INFERIOR)
+used gst-launch-1.0 autovideosrc ! video/x-raw,width=640,height=480,framerate=30/1 ! x264enc tune=zerolatency ! rtph264pay ! udpsink host=<YOUR_OTHER_IP> port=5000
+
+
+UPDATE : running the modules on jetson nano 
+1. check camera loc : ls -l /dev/video*
+
+2. need to have a calib set (PTQ)
+- extracted 100 out of sample set
+
+3. engine needed to be exported using export_engine.py
+THE VERSIONS WERE LOCKED IN AS : 
+
+                                    OS: Ubuntu 22.04.5 LTS (JetPack 6.0 / 6.1)
+                                    CUDA: 12.2
+                                    Python: 3.10.12
+                                    PyTorch: 2.5.0a0+872d972e41.nv24.08 (NVIDIA's custom-compiled wheel for JetPack 6)
+                                    Ultralytics: 8.4.48
+                                    Numpy: 1.26.4 (Crucial: Must be < 2.0 to prevent C-API crashes with PyTorch)
+                                    OpenCV: 4.8.1.78 (Crucial: Required to maintain compatibility with Numpy 1.x)
+
+
+4. rtsp stream : gst-launch-1.0 rtspsrc location=rtsp://<USERNAME>:<PASSWORD>@<YOUR_CAMERA_IP>:554/stream1 latency=200 ! \
+rtph264depay ! h264parse ! nvv4l2decoder ! nv3dsink -e
+
+
+5. switched to mp4 playback for testing (b=25 at max rn)
+
+6. Need to create a node that handles camera rtsp live stream and multiplexing it to jetson 
