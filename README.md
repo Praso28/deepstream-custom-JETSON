@@ -85,7 +85,7 @@ The custom pipeline runs a larger model and still roughly doubles per-stream thr
 - **Reproducibility.** Commit raw `[METRICS]` logs and `tegrastats` output per run, and sweep the stream count (1, 4, 8, 16, 25) for a throughput curve.
 - **Synthetic load.** All streams are copies of one feed, so the per-frame content is not independent. Real cameras will vary detection counts and decode cost.
 - **Stability.** Segmentation faults still appear under memory pressure (see the operating notes).
-- **Tracking.** No multi-object tracker in the custom pipeline yet (`nvtracker` was used in the baseline).
+- **Tracking.** No multi-object tracker (`nvtracker`) in the custom pipeline yet.
 
 ## 6. Repository layout
 
