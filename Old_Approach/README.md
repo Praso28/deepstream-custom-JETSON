@@ -13,6 +13,8 @@ This project uses **NVIDIA DeepStream** and **TensorRT** to run extremely fast, 
    - It sends the detection results (telemetry) over the network via **MQTT** so other systems can read the data.
    - It can save or display a video stream showing the drawn bounding boxes around detected objects.
 
+> **Model weights.** `1080/models/best.onnx` (12.6 MB) is no longer stored in the repository tree. Download it from the [Releases page](https://github.com/Praso28/deepstream-custom-JETSON/releases) into `Old_Approach/1080/models/` before running the 1080p config.
+
 ---
 
 ## 📂 Project Structure

@@ -1,0 +1,3 @@
+[submodule "Old_Approach/DeepStream-Yolo"]
+	path = Old_Approach/DeepStream-Yolo
+	url = https://github.com/marcoslucianops/DeepStream-Yolo.git

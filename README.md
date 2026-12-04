@@ -66,7 +66,7 @@ The full developer guide for the custom pipeline is in [`NEW_custom/README.md`](
 | Telemetry | Mosquitto MQTT broker on the same laptop |
 | FPS measurement | Frames per camera counted in the pad probe, reported every 5 s (`[METRICS]` lines from `main_pipeline.py`) |
 
-Operating notes from the experiments are kept in [`NEW_custom/(you_may)readme.txt`](NEW_custom/).
+Operating notes from the experiments are kept in [`NEW_custom/OPERATING_NOTES.md`](NEW_custom/OPERATING_NOTES.md).
 
 ## 4. Results
 
@@ -95,7 +95,10 @@ NEW_custom/            Custom headless pyds pipeline (start here)
   configs/config_infer.txt   nvinfer settings (engine, batch, parser)
   nvdsparsebbox_yolo26.cpp   Custom YOLO26 bbox parser
   batch/export.py            Engine export helper
+  scripts/pipeline.py, pipeline2.py   Earlier 4-stream variants (cam0-3 and cam4-7, different RTSP timeouts)
+  OPERATING_NOTES.md         Power, cooling and stability notes from the runs
 Old_Approach/          Baseline deepstream-app configs, scripts and run log
+  DeepStream-Yolo/           Submodule: marcoslucianops/DeepStream-Yolo (clone with --recurse-submodules)
 requirements.txt       Python dependencies (pyds comes from NVIDIA's deepstream_python_apps)
 ```
 
@@ -107,6 +110,10 @@ These steps need a Jetson with DeepStream and the `pyds` bindings installed.
 2. Start `mediamtx` and re-broadcast a source as `rtsp://<host>:8554/cam0` through `cam15` with `ffmpeg`.
 3. Start a Mosquitto broker and set `BROKER_ADDRESS` in `main_pipeline.py`.
 4. Run `python3 NEW_custom/scripts/main_pipeline.py` and read the `[METRICS]` lines.
+
+## Earlier work
+
+The first DeepStream and YOLOv8 experiments on Jetson live in [jetson-nano](https://github.com/Praso28/jetson-nano), which this repository supersedes.
 
 ## Author
 
